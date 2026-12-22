@@ -76,7 +76,7 @@ try {
   const cta = page.locator(".detail button[data-href]");
   const href = await cta.getAttribute("data-href");
   assert(href.startsWith("tel:+55") || href.startsWith("https://wa.me/55"));
-  if (href.startsWith("https:")) assert(new URL(href).searchParams.get("text").includes(await page.locator("h1").innerText()));
+  if (href.startsWith("https:")) assert(new URL(href).searchParams.get("text").includes(await page.locator("h1").textContent()));
   let confirmed = false;
   page.once("dialog", async dialog => { confirmed = dialog.type() === "confirm"; await dialog.dismiss(); });
   await cta.click();
