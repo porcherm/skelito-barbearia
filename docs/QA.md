@@ -14,7 +14,7 @@ Data: 21/12/2026. Dependências do projeto de referência instaladas por npm ci 
 | Destinos internos válidos | 7 |
 | Alvos externos auditados (sem iniciar contato) | 7 |
 | Playwright / responsividade (site publicado no GitHub Pages) | Aprovado: 7 páginas, 7 links internos, 5 larguras, menu, filtros, contato cancelado e FAQ |
-| Lighthouse | Não executado |
+| Lighthouse (site publicado, mobile e desktop) | Executado: veja a seção abaixo |
 
 A inspeção do HTML compilado verificou H1 único, idioma pt-BR, existência das páginas destino dos links internos, alt em imagens, caminhos dos ativos, ausência de links externos diretos no modo demonstração, noindex/nofollow, robots com bloqueio geral e sitemap sem entradas. Esses checks não substituem inspeção visual, testes de teclado e navegador, auditoria WCAG ou verificação de performance.
 
@@ -26,9 +26,26 @@ Execução: BASE_URL=https://porcherm.github.io BASE_PATH=/skelito-barbearia npm
 
 Correção: o teste comparava o texto da mensagem de WhatsApp com h1.innerText, que reflete o text-transform: uppercase do CSS ("CORTE MASCULINO" x "Corte masculino"). Passou a usar textContent. Falha era do teste, não do site.
 
+## Lighthouse no GitHub Pages — 21/12/2026
+
+Lighthouse 13.9.1, Chromium 1260 em modo headless, contra https://porcherm.github.io/skelito-barbearia/ (uma execução por perfil; mobile com a simulação padrão e desktop com --preset=desktop). Medidas em máquina local Windows, sem controle de carga: as notas de desempenho variam entre execuções.
+
+| Perfil | Desempenho | Acessibilidade | Boas práticas | SEO | LCP | CLS | TBT |
+|---|---:|---:|---:|---:|---|---|---|
+| Mobile | 96 | 98 | 100 | 63 | 1.4 s | 0 | 220 ms |
+| Desktop | 100 | 98 | 100 | 63 | 0.3 s | 0 | 0 ms |
+
+- **SEO 63: esperado.** A única auditoria de SEO reprovada é "Page is blocked from indexing" (is-crawlable), consequência intencional do modo demonstração (noindex/nofollow e robots com bloqueio geral). Com a versão oficial, NEXT_PUBLIC_DEMO=false e domínio HTTPS autorizado, essa auditoria deve deixar de reprovar; isso não foi testado.
+- Em todos os projetos, o Lighthouse sinaliza o link da marca (aria-label "Nome - Início" sem conter o texto visível) em "label-content-name-mismatch". Sem impacto na nota; ajuste recomendado: incluir o texto visível no início do aria-label.
+- Oportunidades de desempenho informativas, comuns ao lote: tempo de cache dos arquivos (definido pelo GitHub Pages), JavaScript não usado/legado, CSS bloqueando renderização e descoberta da imagem principal (LCP).
+- Acessibilidade (mobile): ordem inválida de títulos (um h3 sem h2 anterior).
+- Acessibilidade (desktop): ordem inválida de títulos (um h3 sem h2 anterior).
+
+Lighthouse é auditoria automatizada: não substitui revisão manual de acessibilidade (teclado, leitor de tela), conformidade WCAG completa nem revisão visual.
+
 ## Limitações
 
-- Lighthouse, auditoria WCAG, testes de teclado e revisão visual de screenshots não foram executados; nenhuma nota é reivindicada.
+- Auditoria WCAG manual, testes de teclado e leitor de tela e revisão visual de screenshots não foram executados. As notas do Lighthouse acima são automáticas e variam entre execuções.
 - npm run lint, typecheck e build seguem os resultados da tabela acima; o build de exportação estática (GITHUB_PAGES=true) também foi concluído pelo workflow de Pages.
 - Alvos externos (WhatsApp/telefone) foram auditados sem iniciar contato.
 
