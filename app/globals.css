@@ -1204,3 +1204,10 @@ footer .btn.btn-secondary:hover {
   white-space: nowrap;
   border: 0;
 }
+
+/* Polimento: rótulos pequenos em caixa normal, sem tracking largo (legibilidade) */
+.barber .eyebrow, .barber .tag, .barber .offer-card .tag, .barber .btn, .barber nav a, .barber summary, .barber .offer-actions, .barber .steps li::before {
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+.barber .tag, .barber .offer-card .tag, .barber .eyebrow { font-size: 0.8125rem; }
