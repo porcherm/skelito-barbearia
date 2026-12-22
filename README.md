@@ -35,6 +35,10 @@ Variáveis opcionais do teste: BASE_URL (padrão http://localhost:3000), BASE_PA
 - public/images/: imagem WebP gerada, explicitamente ilustrativa.
 - docs/: arquitetura, regras comerciais, manutenção, implantação, pendências e verificação.
 
+## Identidade visual
+
+Conceito: oficina de barbeiro: grafite e cobre. Assinatura: listra de barbeiro, corte diagonal e serviços numerados. Fontes: Manrope e Oswald (locais, licença SIL OFL em app/fonts). O tema fica na parte final de app/globals.css (a partir da linha 773); as linhas anteriores são a base estrutural comum e não devem mudar sem necessidade. Imagens continuam ilustrativas.
+
 ## Escopo e manutenção
 
 Rotas: /, /servicos, /servicos/[slug], /sobre, /contato. Existem pesquisa sem acentos, filtros por categoria, estado vazio, páginas de detalhe, FAQ, menu responsivo e encaminhamento de contato mediante confirmação.

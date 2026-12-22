@@ -770,77 +770,437 @@ select {
   }
 }
 
-:root {
-  --primary: #e4ab72;
-  --dark: #171615;
-  --background: #171615;
-  --ink: #f6eee3;
-  --surface: #24211e;
-  --muted: #c1b9b0;
-  --button-text: #171615;
+/* Blocos auxiliares de estrutura (cada tema os personaliza abaixo) */
+.info-stack,
+.pickup-flow,
+.clinical-list {
+  display: grid;
+  gap: 1rem;
+}
+.info-stack > div,
+.pickup-flow > div,
+.clinical-list > div {
+  padding: 1.2rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 17%, transparent);
+  border-radius: var(--card-radius, 14px);
+  background: var(--card-bg, var(--background));
+}
+.info-stack p,
+.pickup-flow p,
+.clinical-list p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+.editorial {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto;
+  gap: 1.7rem;
+}
+.editorial .section-heading {
+  margin: 0;
+}
+.editorial p {
+  max-width: 65ch;
+}
+@media (max-width: 700px) {
+  .editorial {
+    grid-template-columns: 1fr;
+  }
 }
 
+footer .btn.btn-secondary {
+  background: transparent;
+  color: inherit;
+  border-color: currentColor;
+  box-shadow: none;
+}
+footer .btn.btn-secondary:hover {
+  background: transparent;
+  color: inherit;
+  transform: none;
+  text-decoration: underline;
+}
+
+/* Menu do celular: abre com mola a partir do botão e os links entram em cascata;
+   o link atual vira uma pílula (mesmo recurso de "rótulo que se expande" do app de orçamentos). */
+@media (max-width: 700px) {
+  nav {
+    --mola: cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-10px) scale(0.94);
+    transform-origin: top right;
+    transition:
+      opacity 0.18s ease,
+      transform 0.18s ease-in,
+      visibility 0s;
+  }
+  nav.open {
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.2s ease,
+      transform 0.45s var(--mola),
+      visibility 0s;
+  }
+  nav a {
+    border-bottom: 0;
+    border-radius: 999px;
+    padding: 0.7rem 1rem;
+    opacity: 0;
+    transform: translateX(-12px);
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease,
+      background-color 0.25s ease;
+  }
+  nav.open a {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.3s ease calc(var(--i, 0) * 55ms + 80ms),
+      transform 0.45s var(--mola) calc(var(--i, 0) * 55ms + 80ms),
+      background-color 0.25s ease;
+  }
+  nav a:nth-child(2) { --i: 1; }
+  nav a:nth-child(3) { --i: 2; }
+  nav a:nth-child(4) { --i: 3; }
+  nav a:nth-child(5) { --i: 4; }
+  nav a:nth-child(6) { --i: 5; }
+  nav a[aria-current="page"] {
+    background: color-mix(in srgb, var(--primary) 16%, transparent);
+  }
+  nav a:active {
+    transform: scale(0.97);
+  }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  nav,
+  nav.open,
+  nav a,
+  nav.open a {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Skelíto — oficina de barbeiro: grafite, cobre e listras de poste.
+   Assinatura: faixa listrada (poste de barbeiro) e numeração dos serviços. */
+:root {
+  --primary: #e0a064;
+  --dark: #0e0d0c;
+  --background: #141312;
+  --ink: #f3ece1;
+  --surface: #1d1b19;
+  --muted: #b8aea1;
+  --button-text: #141312;
+}
 .barber {
-  --button-radius: 3px;
-  --image-radius: 0px;
-  --card-radius: 0px;
-  --icon-radius: 0px;
-  --footer-bg: #111;
-  --card-bg: #1c1a18;
+  --button-radius: 2px;
+  --image-radius: 0;
+  --card-radius: 0;
+  --icon-radius: 0;
+  --footer-bg: #0e0d0c;
+  --card-bg: #191715;
+  --line: rgba(243, 236, 225, 0.16);
+  --stripe: repeating-linear-gradient(
+    -45deg,
+    var(--primary) 0 10px,
+    transparent 10px 20px
+  );
+}
+.barber h1,
+.barber h2,
+.barber h3,
+.barber .brand strong {
+  font-family: var(--serif), Impact, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+.barber h1 {
+  font-size: clamp(3.4rem, 8vw, 7.2rem);
+  line-height: 0.94;
+  font-weight: 700;
+  max-width: 9ch;
+}
+.barber h2 {
+  font-size: clamp(2.2rem, 4.4vw, 3.8rem);
+  line-height: 1;
+}
+.barber h3 {
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+.barber .eyebrow,
+.barber nav a,
+.barber .btn,
+.barber .offer-card .tag {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.barber .btn {
+  font-size: 0.85rem;
+}
+.barber .btn-secondary {
+  border-color: var(--line);
+}
+.barber .btn-secondary:hover {
+  border-color: var(--primary);
+}
+.barber .demo-notice {
+  background: #000;
+  color: var(--muted);
+}
+
+/* Cabeçalho */
+.barber header {
+  position: sticky;
+  top: 0;
+  background: var(--background);
+  border-bottom: 1px solid var(--line);
+}
+.barber .navbar {
+  min-height: 84px;
 }
 .barber .brand-mark {
   border-radius: 0;
-  transform: skew(-6deg);
+  transform: skew(-8deg);
+  font-family: var(--serif);
 }
-.barber h1 {
-  text-transform: uppercase;
-  font-weight: 850;
-  font-size: clamp(3rem, 6.8vw, 7.4rem);
-  letter-spacing: -0.07em;
-  line-height: 0.98;
+.barber nav a {
+  border-bottom-width: 3px;
 }
-.barber .hero-inner {
-  grid-template-columns: 1fr 1fr;
-  gap: 3.5rem;
+
+/* Hero: foto de ponta, corte diagonal e faixa listrada */
+.barber-hero {
+  position: relative;
+  background: var(--background);
+}
+.barber-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 12px;
+  background: var(--stripe);
+}
+.barber-hero .hero-inner {
+  grid-template-columns: 1fr 1.12fr;
+  gap: 0;
+  min-height: min(84vh, 700px);
+  padding-block: 0 12px;
+  align-items: stretch;
+}
+.barber-hero .hero-copy {
+  align-self: center;
+  padding: 3.5rem 2.5rem 3.5rem 0;
+}
+.barber-hero .hero-description {
+  color: var(--muted);
 }
 .barber-hero .photo {
+  align-self: stretch;
+  clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
+  border: 0;
+}
+.barber-hero .photo img {
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: 55% 30%;
+}
+.barber-hero .photo figcaption {
+  background: rgba(0, 0, 0, 0.78);
+  padding-left: 18%;
+}
+
+/* Faixa de destaques */
+.barber-strip {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.barber-strip .feature-grid > div {
   border-left: 4px solid var(--primary);
 }
-.barber .hero {
-  background: radial-gradient(
-    circle at 20% 45%,
-    #2c2219 0%,
-    var(--background) 45%
-  );
+.barber-strip h3 {
+  color: var(--ink);
+}
+
+/* Títulos de seção com listra curta */
+.barber .section-heading h2::after,
+.barber .story-dark h2::after,
+.barber .contact-grid h2::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 8px;
+  margin-top: 1rem;
+  background: var(--stripe);
+}
+
+/* Serviços numerados */
+.barber .offer-grid {
+  counter-reset: servico;
+  gap: 0;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
 }
 .barber .offer-card {
-  border-top: 3px solid var(--primary);
+  counter-increment: servico;
+  position: relative;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 2rem 1.6rem 1.6rem;
+  background: var(--card-bg);
+  transition: background-color 0.2s;
 }
+.barber .offer-card:hover {
+  background: #221f1c;
+}
+.barber .offer-card::before {
+  content: counter(servico, decimal-leading-zero);
+  position: absolute;
+  top: 1.2rem;
+  right: 1.4rem;
+  font-family: var(--serif);
+  font-size: 2.6rem;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--primary);
+}
+.barber .offer-icon {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--primary);
+}
+
+/* História em tom mais quente */
 .barber .story-dark {
-  background: #201b16;
+  background: var(--surface);
+  border-block: 1px solid var(--line);
 }
-.barber-strip {
-  border-top: 1px solid #6d553d;
-  border-bottom: 1px solid #6d553d;
+.barber .story-dark .photo {
+  border: 0;
+  box-shadow: 14px 14px 0 var(--primary);
+}
+.barber .story-dark p {
+  color: var(--muted);
+}
+
+/* Passos */
+.barber .process {
+  background: var(--background);
+}
+.barber .steps {
+  counter-reset: passo;
+}
+.barber .steps li {
+  counter-increment: passo;
+  border-top: 4px solid var(--primary);
+  background: var(--surface);
+  padding: 1.5rem 1.4rem;
+}
+.barber .steps .step-icon {
+  display: none;
+}
+.barber .steps li::before {
+  content: counter(passo, decimal-leading-zero);
+  display: block;
+  font-family: var(--serif);
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--primary);
+  margin-bottom: 0.8rem;
+}
+
+/* FAQ, contato e rodapé */
+.barber summary {
+  font-family: var(--serif);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+.barber .contact-panel {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+.barber footer {
+  position: relative;
+}
+.barber footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 12px;
+  background: var(--stripe);
+}
+.barber footer .footer-grid {
+  padding-top: 4rem;
+}
+.barber .footer-bottom {
+  border-top-color: var(--line);
+}
+.barber .float {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+@media (max-width: 1000px) {
+  .barber-hero .hero-inner {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 @media (max-width: 700px) {
-  .barber .hero-inner {
-    grid-template-columns: 1fr;
-    gap: 2rem;
+  .barber header {
+    position: relative;
   }
   .barber h1 {
-    font-size: clamp(2.8rem, 13vw, 4.4rem);
+    font-size: clamp(3.2rem, 17vw, 4.6rem);
+  }
+  .barber-hero .hero-inner {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .barber-hero .hero-copy {
+    padding: 2.4rem 0 2rem;
+  }
+  .barber-hero .photo {
+    margin-inline: -16px;
+    clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%);
+    height: 340px;
+  }
+  .barber-hero .photo figcaption {
+    padding-left: 0.65rem;
+  }
+  .barber .offer-card::before {
+    font-size: 2.2rem;
+  }
+  .barber .story-dark .photo {
+    box-shadow: 8px 8px 0 var(--primary);
+    margin-right: 8px;
   }
 }
-.sr-only,
-.features h2.sr-only {
+
+.sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
-  margin: -1px;
   padding: 0;
+  margin: -1px;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
 }
